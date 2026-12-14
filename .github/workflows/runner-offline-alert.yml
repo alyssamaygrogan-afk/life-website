@@ -2,8 +2,11 @@ name: Windows runner offline alert
 
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Windows runner smoke test"]
+    types: [completed]
   schedule:
-    - cron: '37 * * * *'
+    - cron: '53 * * * *'
 
 permissions:
   actions: read
@@ -15,12 +18,11 @@ concurrency:
 
 jobs:
   monitor:
-    # Standard hosted compute is free for this public repository.
-    # The check stays online when the Windows PC is switched off.
+    # Runs on GitHub-hosted compute so this check does not depend on the Windows PC.
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Check the latest runner heartbeat and manage one incident
+      - name: Classify smoke job results without calling stale schedules an outage
         uses: actions/github-script@v7
         with:
           script: |
@@ -30,42 +32,59 @@ jobs:
               owner, repo, workflow_id: 'runner-smoke.yml',
               branch: 'main', per_page: 20
             });
-            const runs = result.data.workflow_runs;
-            const latest = runs[0];
-            const lastSuccess = runs.find(r => r.status === 'completed' && r.conclusion === 'success');
-            const age = r => r ? (now - Date.parse(r.created_at)) / 60000 : Infinity;
-            const healthy = latest?.conclusion === 'success' && age(latest) < 100;
-            const settling = latest && ['queued','in_progress','waiting','pending','requested'].includes(latest.status)
-              && age(latest) < 30 && age(lastSuccess) < 100;
+            const latest = result.data.workflow_runs[0];
+            const minutesOld = r => r ? (now - Date.parse(r.created_at)) / 60000 : Infinity;
+            const pendingStatuses = ['queued','in_progress','waiting','pending','requested'];
+            const latestPassed = latest?.status === 'completed' && latest.conclusion === 'success';
+            const latestFailed = latest?.status === 'completed' &&
+              ['failure','timed_out','startup_failure','action_required'].includes(latest.conclusion);
+            const isPending = latest && pendingStatuses.includes(latest.status);
+            const stalled = isPending && minutesOld(latest) > 90;
             const marker = '<!-- windows-runner-health-incident -->';
             const issues = await github.paginate(github.rest.issues.listForRepo, {
               owner, repo, state: 'open', per_page: 100
             });
-            const incident = issues.find(i => !i.pull_request && i.user?.login === 'github-actions[bot]' && i.body?.includes(marker));
-            if (healthy) {
+            const incident = issues.find(i => !i.pull_request &&
+              i.user?.login === 'github-actions[bot]' && i.body?.includes(marker));
+            if (latestPassed) {
               if (incident) {
-                await github.rest.issues.update({owner, repo, issue_number: incident.number,
+                await github.rest.issues.update({
+                  owner, repo, issue_number: incident.number,
                   state: 'closed', state_reason: 'completed',
-                  body: marker + '\n\nRecovered: the Windows runner completed its latest health check.\n\n' + latest.html_url});
+                  body: marker + '\n\nResolved: the latest Windows runner smoke test passed. ' +
+                    'A delayed scheduled check alone does not prove the PC was offline.\n\n' +
+                    latest.html_url
+                });
               }
-              core.info('Runner heartbeat is healthy.');
-            } else if (settling) {
-              core.info('Runner check is queued or running within its grace period.');
-            } else {
-              const detail = !latest ? 'No heartbeat run was found.' :
-                latest.status === 'completed' ? (latest.conclusion === 'success' ? 'The last successful health check is stale.' : 'The latest health check did not succeed.') :
-                'The latest health check has not completed within the grace period.';
-              if (!incident) {
-                await github.rest.issues.create({owner, repo,
-                  title: 'Windows runner needs attention',
-                  assignees: [owner],
-                  body: marker + '\n\n@' + owner + ' ' + detail +
-                    '\n\nThe PC may be switched off, disconnected, busy, or its runner service may need attention.' +
-                    '\n\nCheck the Windows GitHub Actions Runner services and the linked run.' +
-                    (latest ? '\n\n' + latest.html_url : '') +
-                    '\n\nThis issue closes automatically after a successful heartbeat. No private repository data or credentials are included.'});
-                core.setFailed('Runner health alert opened and assigned to the repository owner.');
+              if (minutesOld(latest) > 120) {
+                core.warning('The most recent successful smoke test is ' +
+                  Math.round(minutesOld(latest)) + ' minutes old. Scheduled GitHub Actions ' +
+                  'may be delayed or skipped; the PC\'s current state is not verified.');
               } else {
-                core.warning('The existing runner incident remains open; no duplicate notification sent.');
+                core.info('The latest Windows runner smoke test passed.');
               }
+            } else if (latestFailed || stalled) {
+              const reason = latestFailed
+                ? 'The latest Windows runner smoke test failed (' + latest.conclusion + ').'
+                : 'A Windows runner smoke test has been waiting or running for over 90 minutes.';
+              if (!incident) {
+                await github.rest.issues.create({
+                  owner, repo,
+                  title: 'Windows runner smoke test failed or stalled',
+                  assignees: [owner],
+                  body: marker + '\n\n@' + owner + ' ' + reason +
+                    '\n\nCheck the linked smoke job and the three Windows runner services.' +
+                    (latest ? '\n\n' + latest.html_url : '') +
+                    '\n\nA scheduled run being late is not evidence that the PC is offline.'
+                });
+                core.setFailed('Windows runner smoke test failed or stalled; incident opened.');
+              } else {
+                core.warning('Runner failure or stall persists; existing incident remains open.');
+              }
+            } else if (isPending) {
+              core.info('The Windows runner smoke test is ' + latest.status +
+                '; waiting for a result (' + Math.round(minutesOld(latest)) + ' minutes).');
+            } else {
+              core.warning('No conclusive Windows runner smoke test is available. ' +
+                'A missed, skipped or cancelled scheduled check does not prove the PC is offline.');
             }

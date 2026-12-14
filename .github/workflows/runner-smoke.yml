@@ -3,7 +3,8 @@ name: Windows runner smoke test
 on:
   workflow_dispatch:
   schedule:
-    - cron: '7 * * * *'
+    # Avoid peak GitHub scheduler load; keep the manual dispatch option.
+    - cron: '19 * * * *'
   push:
     branches: [maintenance/runner-reliability-20261118]
     paths: ['.github/workflows/runner-smoke.yml']
