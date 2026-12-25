@@ -2,12 +2,10 @@
 
 Official domain: https://lifeinfullecosystem.org
 
-This repository hosts the public pre-launch holding page for LIFE – Living IN FULL Ecosystem.
+Public pre-launch holding page for L-I-F-E – Living IN FULL Ecosystem. The online reveal is on Saturday 30 January 2027 at 3:00 pm UK (15:00 UTC). No registration is needed; the public ticket form embed has been removed without touching the underlying Google Form or any existing responses.
 
-Before 30 January 2027 at 3:00 PM UK time, the page shows L-I-F-E, Coming Soon, a days-only countdown, and the launch date/time.
+Before launch day, upload the final approved presentation video as `app-launch.mp4`, plus approved captions and a transcript that can be read outside the player. Test the release switch and both fallbacks before publication of the film.
 
-At the end of the countdown, the page switches to a video player.
-
-Before launch day, upload the final app presentation video using the exact filename:
-
-app-launch.mp4
+## Artwork
+- `assets/life-logo.png`: current L-I-F-E logo from the released app web manifest's 512 px icon (`https://me-in-full-dev.web.app/pwa-512x512.png`), retrieved 25 December 2026.
+- `assets/earth.jpg`: NASA / Apollo 17 crew, [Blue Marble Earth](https://science.nasa.gov/image-article/apod-2022-february-6-blue-marble-earth/). Original imagery used under [NASA media guidance](https://www.nasa.gov/nasa-brand-center/images-and-media/), with source credit visible. The other orbit/planet effects are illustrative CSS, not to scale. No NASA affiliation or endorsement is implied.

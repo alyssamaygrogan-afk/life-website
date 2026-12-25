@@ -1,177 +1,87 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#000000" />
-  <meta name="color-scheme" content="dark" />
-  <meta name="description" content="L-I-F-E — Living IN FULL Ecosystem. Coming 30 January 2027 at 3:00 PM UK time." />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070c1e">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Watch the L-I-F-E online launch on 30 January 2027 at 3 pm UK time. Living IN FULL Ecosystem, beginning in Milton Keynes.">
   <title>L-I-F-E — Coming Soon</title>
+  <link rel="icon" href="assets/life-logo.png" type="image/png">
   <style>
-    :root { --bg:#000; --fg:#fff; }
-    * { box-sizing:border-box; }
-    html, body { width:100%; min-height:100%; margin:0; background:var(--bg); color:var(--fg); }
-    body { min-height:100svh; font-family:Arial, Helvetica, sans-serif; overflow-x:hidden; }
-    main {
-      min-height:100svh; width:100%; display:grid; place-items:center;
-      padding:max(24px, env(safe-area-inset-top))
-              max(18px, env(safe-area-inset-right))
-              max(24px, env(safe-area-inset-bottom))
-              max(18px, env(safe-area-inset-left));
-    }
-    .holding { width:min(1100px,100%); text-align:center; }
-    .brand {
-      margin:0; font-size:clamp(4rem,15vw,11rem); font-weight:800; line-height:.9;
-      letter-spacing:clamp(.08em,1.3vw,.18em); white-space:nowrap;
-    }
-    .coming {
-      margin:clamp(20px,4vh,42px) 0 0; font-size:clamp(1.35rem,4.4vw,3.8rem);
-      font-weight:700; letter-spacing:clamp(.12em,1vw,.26em); text-transform:uppercase;
-    }
-    .countdown { margin-top:clamp(34px,8vh,76px); }
-    .days {
-      margin:0; font-size:clamp(8rem,35vw,23rem); font-weight:800; line-height:.72;
-      letter-spacing:-.045em; font-variant-numeric:tabular-nums;
-    }
-    .days-label {
-      margin-top:clamp(28px,5vh,54px); font-size:clamp(1.45rem,5vw,4.2rem);
-      font-weight:800; letter-spacing:clamp(.10em,1vw,.22em); text-transform:uppercase;
-    }
-    .date {
-      margin-top:clamp(28px,5vh,54px); font-size:clamp(.95rem,2.3vw,1.7rem); letter-spacing:.08em;
-    }
-    .event {
-      margin: clamp(34px, 6vh, 64px) auto 0;
-      width: min(760px, 100%);
-      padding: clamp(20px, 4vw, 34px);
-      border: 2px solid #fff;
-      text-align: center;
-    }
-    .event-location {
-      margin: 0;
-      font-size: clamp(1.25rem, 3.2vw, 2.2rem);
-      font-weight: 800;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-    }
-    .event-detail {
-      margin: 12px 0 0;
-      font-size: clamp(1rem, 2.4vw, 1.35rem);
-      line-height: 1.5;
-    }
-    .event-note {
-      margin: 16px auto 0;
-      max-width: 620px;
-      font-size: clamp(.95rem, 2.1vw, 1.2rem);
-      line-height: 1.55;
-    }
-    .ticket-widget {
-      width: 100%;
-      margin-top: 24px;
-      overflow: hidden;
-      background: #fff;
-      border-radius: 12px;
-    }
-    .ticket-widget iframe {
-      display: block;
-      width: 100%;
-      height: 920px;
-      border: 0;
-      background: #fff;
-    }
-    @media (max-width: 600px) {
-      .event {
-        padding: 16px 8px;
-        border-left: 0;
-        border-right: 0;
-      }
-      .ticket-widget iframe {
-        height: 1040px;
-      }
-    }
-    .launch { display:none; width:min(1200px,100%); text-align:center; }
-    .launch.active { display:block; }
-    .launch-title { margin:0 0 28px; font-size:clamp(3rem,9vw,7rem); letter-spacing:.12em; }
-    .video-wrap { width:100%; aspect-ratio:16/9; background:#000; }
-    video { width:100%; height:100%; display:block; object-fit:contain; background:#000; }
-    .video-fallback { margin-top:18px; font-size:clamp(1rem,2.5vw,1.4rem); }
-    @media (max-width:480px) {
-      main { padding-left:12px; padding-right:12px; }
-      .brand { font-size:clamp(3.4rem,18vw,5.7rem); letter-spacing:.06em; }
-      .coming { font-size:clamp(1.05rem,6.3vw,1.7rem); letter-spacing:.12em; }
-      .days { font-size:clamp(8.4rem,47vw,13rem); }
-      .days-label { font-size:clamp(1.18rem,7vw,2rem); letter-spacing:.09em; }
-      .date { font-size:clamp(.86rem,4.4vw,1.05rem); }
-    }
-    @media (prefers-reduced-motion:reduce) {
-      *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; animation:none!important; }
-    }
+    :root{color-scheme:dark;--ink:#f6f8ff;--muted:#d6e2f6;--space:#050918}
+    *{box-sizing:border-box} [hidden]{display:none!important}
+    html,body{margin:0;min-height:100%;background:var(--space);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    body{min-height:100svh;overflow-x:hidden}
+    .sky{position:fixed;inset:0;overflow:hidden;isolation:isolate;pointer-events:none;background:radial-gradient(ellipse at 50% 60%,#18375d 0%,#0d1734 32%,#080d22 66%,#040713 100%)}
+    .sky:before{content:"";position:absolute;inset:0;opacity:.8;background-image:radial-gradient(1px 1px at 17px 29px,#e7f2ff 95%,transparent),radial-gradient(1px 1px at 53px 93px,#acc9e7 95%,transparent),radial-gradient(1.4px 1.4px at 151px 39px,#fce4c9 95%,transparent),radial-gradient(.8px .8px at 241px 157px,#fff 95%,transparent),radial-gradient(1px 1px at 67px 117px,#c6d6ed 95%,transparent);background-size:173px 191px,211px 173px,307px 239px,389px 281px,251px 257px;mask-image:linear-gradient(#000,rgba(0,0,0,.5))}
+    .orbits{position:absolute;inset:0;display:grid;place-items:center;opacity:.55;transform:translateY(10vh) rotate(-18deg)}
+    .orbits span{position:absolute;width:min(1240px,130vw);height:min(46vh,400px);border:1px solid #8aaff533;border-radius:50%}
+    .orbits span:nth-child(2){width:min(1560px,170vw);height:min(67vh,560px)} .orbits span:nth-child(3){width:min(1830px,210vw);height:min(82vh,700px)}
+    .earth{position:absolute;top:52%;left:50%;width:min(62vh,660px,94vw);aspect-ratio:1;transform:translate(-50%,-38%);border-radius:50%;background:url('assets/earth.jpg') center/112% no-repeat;box-shadow:0 0 25px 4px #61a9ee70,0 0 96px 16px #2e72c548;opacity:.86}
+    .earth:after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(145deg,#0000 22%,#07122328 49%,#030715bc 100%)}
+    .planet{position:absolute;border-radius:50%;aspect-ratio:1}.mars{width:clamp(18px,5vw,65px);left:12%;top:42%;background:radial-gradient(circle at 30% 25%,#e2a875,#945037 47%,#2a152d 80%);box-shadow:0 0 18px #e98d6140}
+    .saturn{width:clamp(34px,8vw,100px);right:10%;top:28%;background:radial-gradient(circle at 29% 25%,#ffe8ac,#ba966e 38%,#5d4a4d 72%,#29233f 92%);transform:rotate(-21deg)}
+    .saturn:after{content:"";position:absolute;inset:34% -48%;border-radius:50%;border:6px double #e7cb9777;box-shadow:0 0 3px #e8cfab44}
+    .moon{width:clamp(12px,3vw,35px);right:27%;top:62%;background:radial-gradient(circle at 30% 25%,#cfd9e8,#6f7c95 65%,#272f48)}
+    .sky:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#04071370,transparent 35%,#05091818 52%,#050918cc 94%)}
+    main{position:relative;display:grid;place-items:center;min-height:100svh;padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(25px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));text-align:center}
+    .holding{width:min(100%,720px);display:grid;justify-items:center;gap:16px}
+    .logo{display:block;width:clamp(105px,17vh,148px);height:auto;border-radius:21px;box-shadow:0 15px 55px #0008;border:1px solid #f7f7ff80}
+    .eyebrow{font-size:.81rem;line-height:1.6;letter-spacing:.21em;text-transform:uppercase;color:#d9e6ff;font-weight:750;margin:0;text-shadow:0 2px 8px #000}
+    h1{margin:0;font-size:clamp(2.1rem,7.7vw,4.5rem);line-height:1.06;letter-spacing:-.055em;text-shadow:0 4px 24px #040713}
+    h1 span{display:block;font-size:clamp(.95rem,3vw,1.36rem);font-weight:550;color:var(--muted);letter-spacing:.02em;margin-top:8px}
+    .panel{width:min(100%,510px);padding:clamp(20px,4vw,32px);background:linear-gradient(155deg,#101e39ed,#050a19e8);border:1px solid #a9cfff55;border-radius:26px;box-shadow:0 24px 75px #02040d77;backdrop-filter:blur(9px);margin-top:clamp(10px,10vh,104px)}
+    .days{font-size:clamp(4rem,13.5vw,6.7rem);line-height:.92;font-weight:750;letter-spacing:-.065em;margin:0;font-variant-numeric:tabular-nums}
+    .days-label{margin:9px 0 19px;color:var(--muted);font-weight:650;font-size:.9rem;letter-spacing:.19em;text-transform:uppercase}
+    .date{font-size:clamp(1rem,4vw,1.25rem);font-weight:720;margin:0;line-height:1.45}
+    .event-note{font-size:clamp(.95rem,3.4vw,1.08rem);color:var(--muted);line-height:1.6;margin:10px 0 0}
+    .rainbow{height:3px;width:86px;border-radius:9px;background:linear-gradient(90deg,#ff535e,#ffba49,#76ed7e,#31bfff,#9478ff);margin:0 auto 18px}
+    .credit{color:#d2dff4;font-size:.72rem;margin:0;line-height:1.5;text-shadow:0 2px 5px #000}
+    a{color:#dcecff;text-underline-offset:3px}a:focus-visible{outline:3px solid #ffdd79;outline-offset:4px}
+    .launch{width:min(100%,1000px);display:grid;gap:20px;justify-items:center}
+    .video-wrap{width:100%;aspect-ratio:16/9;background:#000;border:1px solid #92b4e153;border-radius:14px;overflow:hidden}
+    video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
+    .video-fallback{color:var(--muted);line-height:1.5;margin:0;max-width:52ch}
+    @media(max-height:700px) and (min-width:650px){.holding{gap:10px}.logo{width:105px}.panel{margin-top:16px;padding:20px}.earth{width:min(67vh,94vw)}}
+    @media(max-width:600px){.holding{gap:14px}.earth{top:46%;width:min(96vw,500px);transform:translate(-50%,-36%)}.mars{left:5%;top:36%}.saturn{right:7%;top:32%}.panel{margin-top:clamp(18px,9vh,78px)}.logo{width:clamp(110px,16vh,140px)}.moon{right:8%;top:57%}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
   </style>
 </head>
 <body>
+  <div class="sky" aria-hidden="true"><div class="orbits"><span></span><span></span><span></span></div><div class="earth"></div><span class="planet mars"></span><span class="planet saturn"></span><span class="planet moon"></span></div>
   <main>
     <section id="holding" class="holding" aria-labelledby="life-title">
-      <h1 id="life-title" class="brand">L-I-F-E</h1>
-      <p class="coming">Coming Soon</p>
-      <div class="countdown" aria-live="polite" aria-atomic="true">
-        <p id="days" class="days">---</p>
-        <div class="days-label">Days To Go</div>
+      <img class="logo" src="assets/life-logo.png" width="512" height="512" alt="L-I-F-E rainbow infinity, heart, person and Earth logo">
+      <p class="eyebrow">Milton Keynes · Online launch</p>
+      <h1 id="life-title">L-I-F-E<span>Living IN FULL Ecosystem</span></h1>
+      <div class="panel">
+        <div class="countdown" id="countdown" aria-live="polite" aria-atomic="true" hidden><p id="days" class="days"></p><p class="days-label">Days to go</p></div>
+        <div class="rainbow" aria-hidden="true"></div>
+        <p class="date"><time datetime="2027-01-30T15:00:00Z">Saturday 30 January 2027<br>3:00 pm UK time</time></p>
+        <p class="event-note">Watch the L-I-F-E reveal right here.<br>Everyone is welcome. No registration needed.</p>
+        <noscript><p class="event-note">Enable JavaScript to see the countdown. Return here on launch day.</p></noscript>
       </div>
-      <p class="date">30 January 2027 · 3:00 PM UK time</p>
-
-      <section class="event" aria-label="LIFE launch event ticket reservation">
-        <p class="event-location">Milton Keynes</p>
-        <p class="event-detail">Event location to be confirmed</p>
-        <p class="event-note">
-          Reserve your free L-I-F-E ticket now. We will email you when the venue is confirmed and your ticket is ready.
-        </p>
-
-        <div class="ticket-widget">
-          <iframe
-            src="https://docs.google.com/forms/d/e/1FAIpQLScFEK8hqAenGiQvU_9gcMOhNIKEfBso1B3L54P21HtEfvQuOA/viewform?embedded=true"
-            title="Reserve your free L-I-F-E ticket"
-            loading="lazy"
-            frameborder="0"
-            marginheight="0"
-            marginwidth="0">
-            Loading ticket reservation form…
-          </iframe>
-        </div>
-      </section>
+      <p class="credit">Earth photograph: <a href="https://science.nasa.gov/image-article/apod-2022-february-6-blue-marble-earth/">NASA / Apollo 17 crew</a>. Space scene illustrative, not to scale.</p>
     </section>
-    <section id="launch" class="launch" aria-labelledby="launch-title">
-      <h1 id="launch-title" class="launch-title">L-I-F-E</h1>
-      <div class="video-wrap">
-        <video id="launch-video" controls playsinline preload="metadata">
-          <source src="app-launch.mp4" type="video/mp4" />
-          Your browser does not support the LIFE launch video.
-        </video>
-      </div>
-      <p class="video-fallback">The LIFE app presentation will appear here after the countdown ends.</p>
+    <section id="launch" class="launch" aria-labelledby="launch-title" hidden>
+      <img class="logo" src="assets/life-logo.png" width="512" height="512" alt="L-I-F-E logo">
+      <h1 id="launch-title">L-I-F-E<span>Living IN FULL Ecosystem</span></h1>
+      <div class="video-wrap"><video id="launch-video" controls playsinline preload="none"><source src="app-launch.mp4" type="video/mp4">Your browser does not support the L-I-F-E launch video.</video></div>
+      <p class="video-fallback">If the presentation does not play, please check back shortly.</p>
     </section>
   </main>
   <script>
-    (function () {
-      const launchTime = new Date("2027-01-30T15:00:00Z").getTime();
-      const holding = document.getElementById("holding");
-      const launch = document.getElementById("launch");
-      const daysNode = document.getElementById("days");
-      let timer = null;
-      function updateCountdown() {
-        const remaining = launchTime - Date.now();
-        if (remaining <= 0) {
-          holding.hidden = true;
-          launch.classList.add("active");
-          if (timer) clearInterval(timer);
-          return;
-        }
-        const dayMs = 24 * 60 * 60 * 1000;
-        const days = Math.ceil(remaining / dayMs);
-        daysNode.textContent = String(days);
-        document.title = `L-I-F-E — ${days} Days To Go`;
+    (function(){
+      const launchTime=Date.parse('2027-01-30T15:00:00Z');
+      const holding=document.getElementById('holding'),launch=document.getElementById('launch'),countdown=document.getElementById('countdown'),daysNode=document.getElementById('days');
+      let timer=null;
+      function updateCountdown(){
+        const remaining=launchTime-Date.now();
+        if(remaining<=0){holding.hidden=true;launch.hidden=false;document.title='L-I-F-E — Online Launch';if(timer!==null)clearInterval(timer);return false;}
+        const days=Math.ceil(remaining/86400000);daysNode.textContent=String(days);countdown.hidden=false;document.title=`L-I-F-E — ${days} ${days===1?'Day':'Days'} To Go`;return true;
       }
-      updateCountdown();
-      timer = setInterval(updateCountdown, 60000);
+      if(updateCountdown()) timer=setInterval(updateCountdown,1000);
     })();
   </script>
 </body>
