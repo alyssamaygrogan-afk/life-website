@@ -48,15 +48,22 @@
     @media(max-height:700px) and (min-width:650px){.holding{gap:10px}.logo{width:105px}.panel{margin-top:16px;padding:20px}.earth{width:min(67vh,94vw)}}
     @media(max-width:600px){.holding{gap:14px}.earth{top:46%;width:min(96vw,500px);transform:translate(-50%,-36%)}.mars{left:5%;top:36%}.saturn{right:7%;top:32%}.panel{margin-top:clamp(18px,9vh,78px)}.logo{width:clamp(110px,16vh,140px)}.moon{right:8%;top:57%}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-  </style>
+      @media(max-width:600px){.panel{margin-top:clamp(14px,4vh,32px)}}
+    .holding .welcome{max-width:52ch;color:#e6edff;font-size:1rem;line-height:1.65;margin:0;text-shadow:0 2px 8px #02040d}
+    .holding .prelaunch-nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+    .holding .prelaunch-nav a{display:inline-flex;align-items:center;gap:8px}
+    .prelaunch-nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .holding .about-link.primary{color:#101d36;background:#e6f0ff;border-color:#e6f0ff}
+  </style><link rel="stylesheet" href="assets/prelaunch.css">
 </head>
-<body>
+<body data-public-page="home">
   <div class="sky" aria-hidden="true"><div class="orbits"><span></span><span></span><span></span></div><div class="earth"></div><span class="planet mars"></span><span class="planet saturn"></span><span class="planet moon"></span></div>
   <main>
     <section id="holding" class="holding" aria-labelledby="life-title">
       <img class="logo" src="assets/life-logo.png" width="512" height="512" alt="L-I-F-E rainbow infinity, heart, person and Earth logo">
       <p class="eyebrow">Milton Keynes · Online launch</p>
       <h1 id="life-title">L-I-F-E<span>Living IN FULL Ecosystem</span></h1>
+      <p class="welcome">Working towards a future where everyone has equal opportunities to access information, learn practical life skills and preserve their history.</p>
       <div class="panel">
         <div class="countdown" id="countdown" aria-live="polite" aria-atomic="true" hidden><p id="days" class="days"></p><p class="days-label">Days to go</p></div>
         <div class="rainbow" aria-hidden="true"></div>
@@ -64,7 +71,8 @@
         <p class="event-note">Watch the L-I-F-E reveal right here.<br>Everyone is welcome. No registration needed.</p>
         <noscript><p class="event-note">Enable JavaScript to see the countdown. Return here on launch day.</p></noscript>
       </div>
-      <div class="social-links" role="group" aria-label="Learn more and follow L-I-F-E"><a class="about-link" href="about.html">About L-I-F-E</a>
+      <div class="prelaunch-nav"><a class="about-link primary" href="about.html"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="6" r="3"/><path d="M5 21v-3a7 7 0 0 1 14 0v3M2 10a3 3 0 0 1 4-3m16 3a3 3 0 0 0-4-3"/></svg>About L-I-F-E</a></div>
+      <div class="social-links" role="group" aria-label="Follow L-I-F-E">
       <a class="about-link" href="https://facebook.com/1398266180039677">Facebook</a>
       <a class="about-link" href="https://www.instagram.com/lifelifeinfullecosystem/">Instagram</a>
       <a class="about-link" href="https://www.tiktok.com/@user2106208120104">TikTok</a></div>
