@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#070c1e">
-  <meta name="description" content="About L-I-F-E – Living IN FULL Ecosystem. Three sisters, three missions, one shared vision. Locally founded in Milton Keynes, globally ambitious.">
+  <meta name="description" content="About L-I-F-E, Living IN FULL Ecosystem. Our purpose, three equal missions and H.E.L.P. values, beginning in Milton Keynes.">
   <title>About L-I-F-E | Living IN FULL Ecosystem</title>
   <link rel="icon" href="assets/life-logo.png" type="image/png">
   <style>
@@ -40,20 +40,36 @@
     footer{text-align:center;color:#c6d6ee;padding:18px 20px 30px;border-top:1px solid var(--edge);font-size:.85rem}footer p{margin:5px 0}
     @media(max-width:700px){.cards{grid-template-columns:1fr}.hero{min-height:320px;padding:40px 20px 50px}.intro{margin-bottom:38px}section{margin-bottom:38px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  </style>
+      .hero p.organisation-name{font-weight:700;margin-bottom:10px;color:var(--ink)}
+    .help-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .help-card{background:linear-gradient(150deg,#13213d,#0b142a);border:1px solid var(--edge);border-radius:20px;padding:clamp(18px,3vw,25px)}
+    .help-card h3{margin-top:0;color:var(--help-color)}
+    .help-card p{color:var(--muted);margin-bottom:0}
+    .help-promise{margin:17px 0 0;color:var(--muted)}
+    .nav-link{display:inline-flex;gap:8px;align-items:center;text-decoration:none}
+    .nav-link svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    @media(max-width:700px){.help-grid{grid-template-columns:1fr}}
+  </style><link rel="stylesheet" href="assets/prelaunch.css">
 </head>
-<body>
+<body data-public-page="about">
   <a class="skip" href="#content">Skip to content</a>
-  <nav aria-label="Main navigation"><a class="brand" href="index.html"><img src="assets/life-logo.png" width="512" height="512" alt="">L-I-F-E</a><a class="nav-link" href="index.html">Launch countdown</a></nav>
-  <header class="hero"><p class="kicker">Locally founded · Globally ambitious</p><h1>About L-I-F-E</h1><p>Living IN FULL Ecosystem. Three sisters, three missions, one shared vision for the future.</p></header>
+  <nav aria-label="Main navigation"><a class="brand" href="index.html"><img src="assets/life-logo.png" width="512" height="512" alt="">L-I-F-E</a><a class="nav-link" href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10l9-8 9 8v11h-6v-7H9v7H3z"/></svg>Launch countdown</a></nav>
+  <header class="hero"><p class="kicker">Locally founded · Globally ambitious</p><h1>About L-I-F-E</h1><p class="organisation-name">Living IN FULL Ecosystem</p><p>A future where everyone has the information, knowledge and opportunities to live life in full.</p></header>
   <main id="content">
-    <section class="intro" aria-labelledby="vision"><h2 id="vision">Everyone deserves to live their life in full.</h2><p>L-I-F-E began in Milton Keynes with a belief that everyone deserves dignity, equal opportunities and a voice in the decisions that affect their lives.</p><p>We are a developing not-for-profit organisation working towards charity registration. Our 100-year vision is to build a more equal, inclusive and connected future, with people at the heart of it.</p><ul class="values" aria-label="Our approach"><li>Equality</li><li>Inclusion</li><li>Respect</li><li>Understanding</li><li>Protection</li></ul></section>
-    <section aria-labelledby="missions"><h2 id="missions">Three missions. One shared vision.</h2><div class="cards">
-      <article class="card"><span class="symbol" aria-hidden="true">1</span><h3>Personal information equality</h3><p>We want people to have a fair chance to understand their own information, be heard, make choices and access the support they need.</p><p>Your life. Your information. Your future.</p></article>
-      <article class="card"><span class="symbol" aria-hidden="true">2</span><h3>Education for life</h3><p>Our vision for L.I.F.E Days brings practical life skills, rights and consent education together. From first aid and health to money, relationships and knowing where to find help, we want to support young people in preparing for everyday life.</p><p>We hope to bring existing educators, charities and community organisations together.</p></article>
-      <article class="card"><span class="symbol" aria-hidden="true">3</span><h3>Preserving our world's history</h3><p>We want to help preserve the history of our world so that future generations can learn from it, understand it and carry that knowledge forward.</p><p>Our work is being developed with the next generation in mind.</p></article>
+    <section class="intro" aria-labelledby="vision"><h2 id="vision">Who we are</h2><p>L-I-F-E is a developing not-for-profit organisation founded in Milton Keynes, working towards charity registration. We are not currently a registered charity.</p><p>Our purpose is to help build a more equal and inclusive world. Everyone deserves dignity, access to the information that affects their lives, the opportunity to learn and a voice in decisions that affect them.</p><p>We're beginning in Milton Keynes, with a long-term ambition to share what we learn with communities elsewhere.</p></section>
+    <section aria-labelledby="missions"><h2 id="missions">Three missions. One shared vision.</h2><p>Our three missions are equally important. Each helps us work towards a future where everyone can live life in full.</p><div class="cards">
+      <article class="card"><span class="symbol" aria-hidden="true">1</span><h3>Life in Full</h3><p>We want people to have a fair chance to understand their own information, be heard, make choices and access the support they need.</p><p>Your life. Your information. Your future.</p></article>
+      <article class="card"><span class="symbol" aria-hidden="true">2</span><h3>L.I.F.E Day</h3><p>Our vision for L.I.F.E Day brings practical life skills, rights and consent education together. From first aid and health to money, relationships and knowing where to find help, we want to support young people in preparing for everyday life.</p><p>We hope to bring existing educators, charities and community organisations together.</p></article>
+      <article class="card"><span class="symbol" aria-hidden="true">3</span><h3>World in Full</h3><p>We want to help preserve the history of our world so that future generations can learn from it, understand it and carry that knowledge forward.</p><p>Our work is being developed with the next generation in mind.</p></article>
     </div></section>
-    <section aria-labelledby="story"><h2 id="story">Our story starts with three sisters</h2><div class="story"><p class="motto">Made by 3 sisters, 1 inspires, 1 creates, 1 provides.</p><p>Alyssa-May, Heidi and Selina Grogan are the three founders at the heart of L-I-F-E. Their shared story and hope for a future where people feel seen, heard and included are part of why L-I-F-E exists.</p><p>We will share more about that story and the vision it has inspired at our January reveal.</p></div></section>
+    <section aria-labelledby="help"><h2 id="help">Our H.E.L.P. values</h2><p>Four principles guide every mission and every decision we make.</p><div class="help-grid">
+      <article class="help-card" style="--help-color:#ffb8cf"><h3>Honest</h3><p>Be clear about what we know, what we don't know and what is still being developed.</p></article>
+      <article class="help-card" style="--help-color:#ffdf99"><h3>Equal</h3><p>Everyone matters equally and deserves fair, accessible opportunities.</p></article>
+      <article class="help-card" style="--help-color:#a3e7bc"><h3>Learning</h3><p>Listen to people, learn from evidence and improve as we grow.</p></article>
+      <article class="help-card" style="--help-color:#adceff"><h3>Protection</h3><p>Protect people's rights, safety, choices and personal information.</p></article>
+    </div><p class="help-promise">All four principles matter: if a decision does not meet them, it needs to be reconsidered.</p></section>
+    <section aria-labelledby="commitment"><h2 id="commitment">A 100-year vision</h2><p>We are building L-I-F-E for the benefit of people and future generations. Our online launch will mark the beginning of that journey, not the arrival of every planned service.</p></section>
+    <section aria-labelledby="story"><h2 id="story">Made by three sisters.</h2><div class="story"><p class="motto">One inspires. One creates. One provides.</p><p>Selina, Alyssa-May and Heidi are the three founders at the heart of L-I-F-E. Their shared story and hope for a future where people feel seen, heard and included are part of why L-I-F-E exists.</p><p>We will share more about that story and the vision it has inspired at our January reveal.</p></div></section>
     <section class="callout" aria-labelledby="reveal"><p class="kicker">You're invited</p><h2 id="reveal">The beginning of a 100-year journey</h2><p>Watch our online reveal on Saturday 30 January 2027 at 3:00 pm UK time. Everyone is welcome and no registration is needed.</p><a class="button" href="index.html">View the launch countdown</a><a class="button secondary" href="https://facebook.com/1398266180039677">Facebook</a><a class="button secondary" href="https://www.instagram.com/lifelifeinfullecosystem/">Instagram</a><a class="button secondary" href="https://www.tiktok.com/@user2106208120104">TikTok</a></section>
   </main>
   <footer><p>L-I-F-E · Living IN FULL Ecosystem · Milton Keynes</p><p>Earth photograph: <a href="https://science.nasa.gov/image-article/apod-2022-february-6-blue-marble-earth/">NASA / Apollo 17 crew</a>.</p></footer>
